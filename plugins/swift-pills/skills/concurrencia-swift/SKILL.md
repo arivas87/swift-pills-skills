@@ -1,6 +1,6 @@
 ---
 name: concurrencia-swift
-description: "Swift Concurrency en Swift 6, 6.2 y 6.4. Cubre aislamiento con @MainActor y actores, Approachable Concurrency (nonisolated(nonsending), @concurrent, Default Actor Isolation), Sendable y @Sendable, sending, conformidades aisladas (@MainActor Equatable), protocolos con @MainActor, continuaciones (CheckedContinuation, UnsafeContinuation y Continuation no copiable), cancelación y withTaskCancellationShield, Mutex de Synchronization frente a actores, GCD y OSAllocatedUnfairLock, carga progresiva con AsyncSequence, NotificationCenter tipado (MainActorMessage, AsyncMessage) y migración a Swift 6. Úsala al escribir o revisar código async/await, al resolver diagnósticos como \"sending value of non-Sendable type\" o \"conformance crosses into main actor-isolated code\" y al decidir dónde vive el estado compartido."
+description: "Swift Concurrency en Swift 6 a 6.4: @MainActor, actores, Sendable, nonisolated(nonsending), @concurrent, continuaciones, cancelación y Mutex. Úsala al escribir o revisar async/await, migrar a Swift 6, resolver errores como \"sending value of non-Sendable type\" o decidir dónde vive el estado compartido."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/conformar-protocolos-en-swift-6-navegando-por-los-desafios-de-aislamiento-de-actores/

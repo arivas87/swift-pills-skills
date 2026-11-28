@@ -1,6 +1,6 @@
 ---
 name: presentaciones-swiftui
-description: "Presentaciones, navegación y barras de herramientas en SwiftUI. Cubre alert y confirmationDialog con item y error (Xcode 27), varias sheets con un único enum, sheets que se ajustan a la altura del contenido, paneles laterales adaptativos frente a una bottom sheet, presentationSizing y presentationBackgroundInteraction, dismiss desde el entorno correcto, navigationTransition(.crossfade) y las toolbars de iOS 27 (visibilityPriority, ToolbarOverflowMenu, topBarPinnedTrailing, ToolbarSpacer, toolbarMinimizeBehavior). Úsala para sustituir combinaciones de booleanos y opcionales por un estado de presentación único, al diseñar sheets y alertas, o al decidir qué acciones de una toolbar se quedan visibles en ventanas estrechas."
+description: "Presentaciones, navegación y toolbars en SwiftUI: alert y confirmationDialog, varias sheets con un enum, sheets ajustadas al contenido, presentationSizing, dismiss y toolbars de iOS 27. Úsala al sustituir booleanos de presentación por un estado único, diseñar sheets y alertas o decidir qué acciones de la toolbar quedan visibles."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/sheets-swiftui-ajustadas-al-contenido/
