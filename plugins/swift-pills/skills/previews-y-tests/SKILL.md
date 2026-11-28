@@ -1,6 +1,6 @@
 ---
 name: previews-y-tests
-description: "Previews de SwiftUI rápidas y reproducibles, y tests con Swift Testing. Cubre servicios mock estáticos inyectados por protocolo, factorías con extension Protocol where Self == Mock, @Previewable, PreviewModifier con makeSharedContext para un ModelContainer de SwiftData en memoria, PreviewTrait con nombre, #Preview(arguments:) en Xcode 27, y las trampas de los tests parametrizados (zip, CaseIterable, lógica en el test). Úsala al escribir o acelerar previews, preparar datos de ejemplo, testear modelos de vista o parametrizar tests con @Test(arguments:)."
+description: "Previews de SwiftUI rápidas y tests con Swift Testing: mocks inyectados por protocolo, @Previewable, PreviewModifier con SwiftData en memoria y tests parametrizados con @Test(arguments:). Úsala al escribir o acelerar previews, preparar datos de ejemplo, testear modelos de vista o parametrizar tests."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/tests-parametrizados-en-swift-testing-las-5-trampas-que-debes-evitar/

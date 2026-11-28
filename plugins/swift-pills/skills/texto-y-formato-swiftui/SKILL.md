@@ -1,6 +1,6 @@
 ---
 name: texto-y-formato-swiftui
-description: "Texto, formato y tipografía en SwiftUI y Foundation. Cubre FormatStyle en Text y TextField (números, moneda, porcentaje, fechas, intervalos, medidas, byteCount, listas), fechas históricas con eras y calendarios, fuentes personalizadas con Dynamic Type (Font.custom relativeTo, @ScaledMetric, dynamicTypeSize), enlaces Markdown y OpenURLAction, AttributedString con Markdown dinámico, textSelection (selección parcial en iOS 27), DataDetector de iOS 26 frente a NSDataDetector, NSTextTable en UIKit con iOS 27 y espacios de no separación. Úsala al mostrar o editar números, fechas y cantidades localizadas, al integrar fuentes propias accesibles, al convertir enlaces en acciones o al detectar entidades en texto libre."
+description: "Texto y formato en SwiftUI y Foundation: FormatStyle para números, moneda, fechas y medidas, fuentes propias con Dynamic Type, AttributedString y Markdown, textSelection y detección de datos. Úsala al mostrar o editar valores localizados, integrar fuentes accesibles, convertir enlaces en acciones o detectar entidades en texto."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/numeros-que-no-hacen-salto-de-linea-en-swiftui-conoces-este-detalle-tipografico-que-mejora-la-legibilidad/

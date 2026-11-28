@@ -1,6 +1,6 @@
 ---
 name: layout-swiftui
-description: "Layout adaptativo en SwiftUI para ventanas redimensionables. Cubre por qué no decidir por dispositivo, idiom, orientación o size class; ViewThatFits; onGeometryChange con umbrales semánticos; AnyLayout; containerRelativeFrame (count, span y spacing); fixedSize y el tamaño ideal; layoutPriority en HStack, VStack, ZStack, Layout (LayoutSubview.priority) y ViewThatFits; guías de alineación y AlignmentID personalizados; esquinas concéntricas (ConcentricRectangle frente a ContainerRelativeShape); márgenes del sistema con ContentMarginGuide (iOS 27.1); detectar el final de un ScrollView con onScrollGeometryChange; y ContentBuilder frente a ViewBuilder en Xcode 27. Úsala al construir interfaces que se adapten a iPad, iPhone Mirroring o apps de iPhone redimensionables, o al sustituir GeometryReader, UIScreen.main.bounds, offsets y radios mágicos."
+description: "Layout adaptativo en SwiftUI para ventanas redimensionables: ViewThatFits, onGeometryChange, AnyLayout, containerRelativeFrame, layoutPriority y onScrollGeometryChange. Úsala al adaptar interfaces a iPad o ventanas de tamaño libre, detectar el final de un ScrollView o sustituir GeometryReader, UIScreen.main.bounds y números mágicos."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/esquinas-concentricas-en-swiftui/

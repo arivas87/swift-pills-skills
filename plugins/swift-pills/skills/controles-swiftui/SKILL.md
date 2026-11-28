@@ -1,6 +1,6 @@
 ---
 name: controles-swiftui
-description: "Controles e interacción en SwiftUI. Cubre @FocusState con enum, submitLabel, onSubmit y searchFocused; ToggleStyle personalizados con SF Symbols e isMixed; botones Liquid Glass (.glass, .glassProminent) y buttonBorderShape; Gauge frente a ProgressView y Slider; swipeActions fuera de List con swipeActionsContainer (iOS 27); reordenación con reorderable y reorderContainer (iOS 27); drag & drop con Transferable, draggable, dropDestination y Drag Containers (iOS 27); WebView y WebPage nativos (iOS 26); AsyncImage con caché HTTP, URLRequest y asyncImageURLSession (iOS 27); previsualización de documentos (Quick Look, PDFKit) y listas de macOS con contextMenu(forSelectionType:primaryAction:). Úsala al construir formularios, controles personalizados, colecciones con gestos, contenido web o imágenes remotas."
+description: "Controles e interacción en SwiftUI: @FocusState, Toggle y botones personalizados (Liquid Glass), Gauge, swipeActions, reordenación, drag & drop con Transferable, WebView y AsyncImage con caché. Úsala al construir formularios, controles propios, colecciones con gestos, contenido web o imágenes remotas."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/gauge-progressview-o-slider-en-swiftui-cual-usar-en-cada-caso/

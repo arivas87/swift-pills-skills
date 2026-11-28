@@ -1,6 +1,6 @@
 ---
 name: foundation-models
-description: "IA en apps Apple con el framework Foundation Models. Cubre LanguageModelSession con el modelo del sistema, la ventana de contexto (contextSize, tokenCount, exceededContextWindowSize), @Generable y @Guide, streamResponse con PartiallyGenerated, prewarm, el instrumento de Instruments, el protocolo LanguageModel de iOS 27 (Private Cloud Compute, Core AI, MLX, Claude con ClaudeForFoundationModels, Gemini con Firebase AI Logic, ChatCompletionsLanguageModel), DynamicProfile para enrutar entre modelo local y remoto, FoundationModelsUtilities (droppingCompletedToolCalls, rollingWindow, summarizeHistory, Skills), métricas de uso, qué abre Apple como código abierto y Media Intelligence (FaceGroupAnalyzer, VideoAnalyzer). Úsala al integrar modelos de lenguaje en una app Swift, decidir entre IA local y en la nube, gestionar el contexto o analizar fotos y vídeos en el dispositivo."
+description: "IA en apps Apple con Foundation Models: LanguageModelSession, @Generable, streaming, ventana de contexto y modelos remotos con el protocolo LanguageModel de iOS 27 (Private Cloud Compute, Claude, Gemini). Úsala al integrar modelos de lenguaje, decidir entre IA local o en la nube, o analizar fotos y vídeos en el dispositivo."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/sabias-que-el-modelo-de-foundation-models-tiene-un-limite-de-contexto-que-puede-romper-tu-app/

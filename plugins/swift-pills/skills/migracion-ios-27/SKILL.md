@@ -1,6 +1,6 @@
 ---
 name: migracion-ios-27
-description: "Preparar una app para el SDK de iOS 27 y Xcode 27. Cubre los tres requisitos obligatorios (UIScene lifecycle, pantalla de lanzamiento con el error ITMS-90870 y Liquid Glass sin UIDesignRequiresCompatibility), la diferencia entre SDK y deployment target, backporting de APIs nuevas de SwiftUI con extensiones de View y #available, el nuevo formato de proyecto project.xcproj en JSON (Xcode 27.2) y la exportación de las Agent Skills de Xcode 27 para asistentes de IA. Úsala al subir el SDK de una app existente, al planificar la migración de una app UIKit antigua o al adoptar APIs nuevas sin subir la versión mínima."
+description: "Preparar una app para el SDK de iOS 27 y Xcode 27: UIScene obligatorio, pantalla de lanzamiento (ITMS-90870), Liquid Glass, SDK frente a deployment target y backporting con #available. Úsala al subir el SDK de una app existente, migrar una app UIKit antigua o adoptar APIs nuevas sin subir la versión mínima."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/ios-27-sdk-requerimientos/

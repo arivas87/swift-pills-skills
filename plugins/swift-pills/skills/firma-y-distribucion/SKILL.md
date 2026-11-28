@@ -1,6 +1,6 @@
 ---
 name: firma-y-distribucion
-description: "Firma, compilación, automatización y distribución de apps Apple. Cubre la firma de código y el aprovisionamiento en iOS (certificados con clave privada, App ID, capabilities frente a entitlements, tipos de perfil, firma automática o manual, diagnóstico con codesign y security cms, CI), distribuir apps de macOS fuera de la Mac App Store (Developer ID, Hardened Runtime, DMG, notarytool, stapler, spctl), pasar de universal a arm64, sustituir On-Demand Resources por Background Assets (AssetPackManager, Apple-Hosted), plugins de Swift Package Manager (CommandPlugin, BuildToolPlugin, permisos) y scripts personalizados de Xcode Cloud (ci_scripts, idempotencia, secretos). Úsala ante errores de firma o perfiles, al publicar o notarizar, al configurar CI o al automatizar el build."
+description: "Firma, compilación y distribución de apps Apple: certificados, perfiles y entitlements, notarización con Developer ID, Background Assets, plugins de SwiftPM y Xcode Cloud. Úsala ante errores de firma o aprovisionamiento, al distribuir o notarizar una app de macOS, al configurar CI o al automatizar el build."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/scripts-personalizados-xcode-cloud/
