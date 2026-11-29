@@ -1,6 +1,6 @@
 ---
 name: memoria-swift
-description: "Gestión de memoria en Swift con ARC: weak, unowned, ciclos de retención, copy-on-write, autoreleasepool y tipos ~Copyable. Úsala al revisar clases, closures que escapan o delegates, al investigar fugas de memoria o un deinit que no se llama, o picos de memoria en bucles que crean muchos objetos."
+description: "Gestión de memoria en Swift con ARC: weak, unowned, ciclos de retención, copy-on-write, autoreleasepool y tipos ~Copyable. Úsala al revisar clases, closures que escapan o delegates, al investigar fugas o un deinit que no se llama, o cuando la memoria se dispara en bucles que procesan muchas imágenes u objetos."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/autoreleasepool-en-swift-un-vestigio-del-pasado-o-una-herramienta-esencial/
