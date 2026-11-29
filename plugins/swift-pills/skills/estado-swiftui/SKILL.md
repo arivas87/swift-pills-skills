@@ -1,6 +1,6 @@
 ---
 name: estado-swiftui
-description: "Flujo de datos y estado en SwiftUI con Observation. Cubre dónde poner la fuente de verdad (@State, @Binding, let, @Environment, @Bindable), modelos @Observable y su inicialización, por qué @State no se actualiza desde el padre, @State como macro en Xcode 27, bindings personalizados con subscripts frente a Binding(get:set:), MVVM sin sobreingeniería, componentes compartidos con demasiados booleanos, withContinuousObservation y Observations fuera de SwiftUI, y Observation en UIKit con updateProperties(). Úsala al diseñar el estado de una pantalla SwiftUI, al depurar vistas que no se actualizan o que reinician su estado, o al decidir si una vista necesita un ViewModel."
+description: "Flujo de datos y estado en SwiftUI con Observation: @State, @Binding, @Bindable, @Environment, modelos @Observable, bindings personalizados y MVVM sin sobreingeniería. Úsala al diseñar el estado de una pantalla, depurar vistas que no se actualizan o reinician su estado, o decidir si hace falta un ViewModel."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/tus-vistas-de-swiftui-parecen-novelas-interminables-la-arquitectura-es-la-solucion/

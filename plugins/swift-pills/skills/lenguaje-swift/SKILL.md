@@ -1,6 +1,6 @@
 ---
 name: lenguaje-swift
-description: "Fundamentos y novedades del lenguaje Swift hasta Swift 6.4. Cubre la elección entre struct y class, enums con valores asociados, indirect y @nonexhaustive, associatedtype, some y any, inout, lazy, inicializadores memberwise (SE-0502), throws tipados, errores de Codable legibles (Swift 6.3), key paths como funciones, enumerated() frente a índices, Sequence y Collection, cadenas Unicode (count frente a utf16), medición de tiempo con ContinuousClock y Duration, anyAppleOS, cross-import overlays, @diagnose, defer con await y otras novedades de Swift 6.4. Úsala para diseñar tipos y APIs en Swift, revisar código del lenguaje, adoptar Swift 6.3 o 6.4, o entender errores de compilación como \"cannot find in scope\" en APIs que unen dos frameworks."
+description: "Fundamentos y novedades del lenguaje Swift hasta 6.4: struct o class, enums, some y any, throws tipados, errores de Codable legibles, key paths, colecciones y cadenas Unicode. Úsala al diseñar tipos y APIs, revisar código Swift, adoptar Swift 6.3 o 6.4, depurar errores de decodificación JSON o entender errores de compilación."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/entiendes-realmente-como-funcionan-los-bucles-for-in-en-swift-la-maquinaria-que-hay-detras-es-fascinante/

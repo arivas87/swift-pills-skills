@@ -1,6 +1,6 @@
 ---
 name: integraciones-sistema-ios
-description: "Integraciones de una app con el sistema en iOS y watchOS. Cubre Universal Links (Associated Domains, AASA con components, exclusiones y substitutionVariables, CDN de Apple, mode=developer, validación y diagnóstico por capas, parser de URLs con onOpenURL), búsqueda desde Siri con App Intents (system.searchInApp e iOS 27), notificaciones con respuesta de texto (UNTextInputNotificationAction), Now Playing en iOS 27 con MediaSessionRepresentable, Language Discovery (Locale.preferredLocales), ampliar el gesto de volver atrás en UIKit y peculiaridades de watchOS (WCSession, HKWorkoutSession, TimelineSchedule, recuperación de entrenamientos). Úsala al abrir la app desde enlaces o Siri, integrar controles multimedia o notificaciones interactivas, o al desarrollar para Apple Watch."
+description: "Integraciones con el sistema en iOS y watchOS: Universal Links y AASA, App Intents para Siri, notificaciones con respuesta de texto, Now Playing y WatchConnectivity o entrenamientos en Apple Watch. Úsala al abrir la app desde enlaces o Siri, integrar controles multimedia o notificaciones interactivas, o desarrollar para watchOS."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/tu-app-sigue-obligando-a-los-usuarios-a-elegir-idioma-manualmente-ios-26-language-discovery-cambia-las-reglas-del-juego/

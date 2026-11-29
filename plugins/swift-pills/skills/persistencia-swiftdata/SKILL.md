@@ -1,6 +1,6 @@
 ---
 name: persistencia-swiftdata
-description: "Persistencia con SwiftData, CloudKit y ficheros compartidos. Cubre ModelContainer, ModelContext, @Model y @Query; @Query dinámico inicializado en el init de una subvista; #Predicate frente a filter y #Index; cuándo añadir un ViewModel sobre SwiftData; qué hacer cuando falla save() (rollback o un contexto por operación); sincronizar con un servidor propio con historial, HistoryObserver y tokens (iOS 27); CloudKit (bases privada, compartida y pública, CKRecord, zonas, CKSyncEngine, esquema de producción, encryptedValues) frente a SwiftData o Core Data con CloudKit; y guardar archivos desde extensiones con App Groups, Documents y bookmarks. Úsala al diseñar modelos y consultas, al sincronizar datos o al compartir ficheros entre app y extensión."
+description: "Persistencia con SwiftData y CloudKit: @Model, @Query dinámico, #Predicate, ModelContext y errores de save(), sincronización con historial, CKSyncEngine y ficheros compartidos con App Groups. Úsala al diseñar modelos y consultas, sincronizar datos con iCloud o un servidor, o compartir ficheros entre app y extensión."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/swiftdata-necesita-mvvm-o-es-sobre-ingenieria-hay-un-camino-intermedio/

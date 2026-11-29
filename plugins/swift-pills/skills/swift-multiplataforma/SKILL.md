@@ -1,6 +1,6 @@
 ---
 name: swift-multiplataforma
-description: "Swift fuera de las apps de Apple. Cubre Swift en Android (SDK oficial, swift-java con jextract y wrap-java, @available(Android 33, *)), Swift en Windows (runtime con -static-stdlib, side-by-side, Experimental Swift SDK, librerías estáticas frente a de importación, WinGet), Embedded Swift con las mejoras de Swift 6.4 (any, throws sin tipo, metatipos, PerformanceHints), WebAssembly con Elementary (HTML tipado en el servidor) y ElementaryUI (UI reactiva en el navegador), Swift Configuration 1.0 (ConfigReader y proveedores) y swift-subprocess para herramientas de línea de comandos. Úsala para compartir lógica Swift con Android, Windows, servidor o web, escribir firmware o herramientas CLI, o gestionar configuración en servicios Swift."
+description: "Swift fuera de las apps de Apple: Android con swift-java, Windows, Embedded Swift, WebAssembly con Elementary, Swift Configuration y swift-subprocess. Úsala para compartir lógica Swift con Android, Windows, servidor o web, escribir firmware o herramientas de línea de comandos, o gestionar configuración en servicios Swift."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/swift-subprocess-el-futuro-del-scripting-en-swift-o-solo-una-ilusion/
