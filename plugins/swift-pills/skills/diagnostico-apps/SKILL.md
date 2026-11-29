@@ -1,6 +1,6 @@
 ---
 name: diagnostico-apps
-description: "Diagnóstico y observabilidad de apps Apple en producción y desarrollo. Cubre Logger y OSLog en lugar de print (subsistema, categoría, niveles, privacidad, interpolación diferida, log stream), MetricKit clásico (MXMetricManagerSubscriber, exit metrics, mxSignpost, Simulate MetricKit Payloads) y el nuevo de iOS 27 (MetricManager, MetricReport, DiagnosticReport), StateReporting en iOS 27 para dar contexto a métricas e Instruments (dominios, estados, metadatos estables y volátiles, @ReportableMetadata) y CrashReportExtension en iOS 27 para analizar un fallo desde otro proceso. Úsala al instrumentar una app, investigar cuelgues, terminaciones o tirones, o al sustituir print por registros útiles."
+description: "Diagnóstico y observabilidad de apps Apple: Logger y OSLog en lugar de print, MetricKit, StateReporting y CrashReportExtension de iOS 27. Úsala al instrumentar una app, investigar cuelgues, terminaciones o tirones en producción, o al sustituir print por registros útiles."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/tu-app-se-cierra-inesperadamente-y-xcode-organizer-no-te-da-suficiente-informacion-metrickit-es-la-solucion/

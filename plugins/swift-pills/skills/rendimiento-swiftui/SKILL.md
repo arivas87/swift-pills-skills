@@ -1,6 +1,6 @@
 ---
 name: rendimiento-swiftui
-description: "Rendimiento de SwiftUI y cómo evitar reevaluaciones de body innecesarias. Cubre la composición en subvistas con dependencias pequeñas, la identidad estructural frente a la explícita, @ViewBuilder frente a AnyView, cuándo cada tipo de entrada (propiedad, @State, @Binding, @Environment, @Observable, ObservableObject) vuelve a evaluar body, propiedades Equatable en modelos @Observable, valores por defecto inestables en @Entry (aviso de Xcode 27), ForEach con un número variable de vistas por elemento (-LogForEachSlowPath), geometryGroup frente a compositingGroup y drawingGroup, y el coste real de @State y los structs. Úsala al optimizar listas, pantallas lentas o animaciones con tirones, o al revisar el diseño de las vistas."
+description: "Rendimiento de SwiftUI: evitar reevaluaciones de body, identidad de vistas, AnyView frente a @ViewBuilder, dependencias de @Observable, ForEach lento y drawingGroup. Úsala al optimizar listas, pantallas lentas o animaciones con tirones, o al revisar cómo se dividen las vistas."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/composicion-en-swiftui/

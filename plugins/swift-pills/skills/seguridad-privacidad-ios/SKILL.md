@@ -1,6 +1,6 @@
 ---
 name: seguridad-privacidad-ios
-description: "Seguridad y privacidad en apps iOS. Cubre dónde no guardar API keys (BFF o proxy, tokens de corta duración), Keychain con un wrapper tipado (kSecAttrAccessible, ThisDeviceOnly, access groups, SecAccessControl con userPresence), App Attest y Secure Enclave (attestKey, assertions, validación en el servidor), TLS en URLSession sin debilitar la validación (errores de certificado, SAN, cadena intermedia, OpenSSL, NSPinnedDomains), Privacy Manifests (PrivacyInfo.xcprivacy, Required Reason APIs, SDKs, informe de privacidad), App Tracking Transparency en la UE con iOS 27.2 y Trust Insights en iOS 27 contra la ingeniería social. Úsala al guardar secretos, proteger peticiones, diagnosticar errores TLS, preparar el envío a App Store o pedir permiso de seguimiento."
+description: "Seguridad y privacidad en iOS: API keys fuera de la app, Keychain, App Attest, errores TLS en URLSession, Privacy Manifests y App Tracking Transparency. Úsala al guardar secretos o tokens, proteger peticiones, diagnosticar errores de certificado, preparar el envío a App Store o pedir permiso de seguimiento."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/guardas-las-api-keys-directamente-en-tu-app-de-swiftui-es-el-error-que-te-costara-caro/

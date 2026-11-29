@@ -1,6 +1,6 @@
 ---
 name: animaciones-swiftui
-description: "Animaciones y respuesta sensorial en SwiftUI. Cubre .animation(_:value:) frente a withAnimation y su completion, curvas (easing, timingCurve, smooth, snappy, bouncy, spring) y modificadores (delay, speed, repeat), PhaseAnimator con fases y trigger, KeyframeAnimator, TimelineView y sus schedules (everyMinute, periodic, animation, propios) con cadence, efectos de SF Symbols (symbolEffect, replace, byLayer, sombra interior) y sensoryFeedback para hápticos. También accesibilidad con accessibilityReduceMotion. Úsala al animar cambios de estado, crear secuencias, mostrar relojes o cuentas atrás, animar iconos o añadir hápticos."
+description: "Animaciones y hápticos en SwiftUI: withAnimation, springs, PhaseAnimator, KeyframeAnimator, TimelineView, symbolEffect de SF Symbols y sensoryFeedback, respetando Reduce Motion. Úsala al animar cambios de estado, encadenar secuencias, mostrar relojes o cuentas atrás, animar iconos o añadir respuesta háptica."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/sombra-interior-en-sf-symbols-el-efecto-que-desconocias-para-tus-iconos-en-swiftui/

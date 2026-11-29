@@ -1,6 +1,6 @@
 ---
 name: ciclo-de-vida-swiftui
-description: "Ciclo de vida de vistas, tareas y escenas en SwiftUI. Cubre cuándo se ejecutan onAppear y onDisappear frente a la vida de @State en TabView, NavigationStack y listas lazy, .task y .task(id:) con cancelación, onChange (variantes de iOS 17, initial y el modificador de Scene con scenePhase), .refreshable que se cancela solo al mutar el estado, Background App Refresh con .backgroundTask y BGTaskScheduler, la pantalla de lanzamiento (UILaunchScreen, requisito de iOS 27 e ITMS-90870) y el Scene Lifecycle obligatorio en iOS 27. Úsala cuando haya peticiones duplicadas al cambiar de pestaña, estado que se pierde o sobrevive donde no debe, tareas canceladas (NSURLErrorCancelled -999) o configuración de tareas en segundo plano."
+description: "Ciclo de vida de vistas, tareas y escenas en SwiftUI: onAppear, .task(id:) y su cancelación, onChange, scenePhase, .refreshable y BGTaskScheduler. Úsala ante peticiones duplicadas al cambiar de pestaña, estado que se pierde o sobrevive, errores NSURLErrorCancelled -999 o al programar tareas en segundo plano."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/conoces-el-concepto-de-identidad-en-task-de-swiftui-cambia-por-completo-como-manejas-operaciones-asincronas/

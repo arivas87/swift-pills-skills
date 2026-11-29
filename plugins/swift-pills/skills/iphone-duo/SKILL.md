@@ -1,6 +1,6 @@
 ---
 name: iphone-duo
-description: "Preparar apps para iPhone Duo, el iPhone plegable, con iOS 27.1. Cubre los tres niveles de compatibilidad según el SDK (anterior a iOS 27, iOS 27.0 y 27.1), la pantalla interior con size class regular en ambos ejes, la orientación y UIScreen.main como referencias poco fiables, las áreas seguras asimétricas, ArrangementView (split y overlay), regiones reservadas (reservedRegions .division y .occlusion), barras verticales (axisBehavior, toolbarVerticalEdge, toolbarVerticalCompressionBehavior, toolbarVerticalBehavior), sheets alrededor del pliegue y presentationPlacement. Úsala al adaptar una app SwiftUI o UIKit a iPhone Duo o a pantallas plegables, o al revisar cuadrículas, barras y presentaciones frente al pliegue."
+description: "Adaptar apps a iPhone Duo, el iPhone plegable de iOS 27.1: niveles de compatibilidad, áreas seguras asimétricas, ArrangementView, reservedRegions, barras verticales y sheets frente al pliegue. Úsala al preparar una app SwiftUI o UIKit para pantallas plegables o revisar cuadrículas, barras y presentaciones alrededor del pliegue."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/iphone-duo-compatibilidad-hacia-atras-sdk/
