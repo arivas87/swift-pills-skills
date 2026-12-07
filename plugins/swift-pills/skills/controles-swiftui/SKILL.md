@@ -15,7 +15,8 @@ metadata:
     - https://www.swiftpills.dev/posts/webview-nativo-swiftui-ios-26/
     - https://www.swiftpills.dev/posts/togglestyle-personalizados-swiftui-sf-symbols/
     - https://www.swiftpills.dev/posts/controlando-foco-swiftui-focusstate/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/glass-effect-container-liquid-glass-swiftui/
+  actualizada: 2026-12-07
 ---
 
 # Controles e interacción en SwiftUI
@@ -74,6 +75,41 @@ extension ToggleStyle where Self == SymbolToggleStyle { static var symbol: Self 
 - `.buttonStyle(.glass)` o `.glassProminent` (iOS 26). Cambia la forma con `.buttonBorderShape(.circle)`, `.capsule` o `.roundedRectangle(radius:)`, **no** con `clipShape`: este recorta después y rompe los efectos y estados.
 - Usa círculo para iconos sueltos y cápsula para botones con texto. Se puede aplicar a un contenedor y sobrescribir en un hijo.
 - En versiones anteriores, envuelve el estilo en un `ViewModifier` con `#available(iOS 26, *)` y `.bordered` como alternativa.
+
+### Liquid Glass en vistas propias: GlassEffectContainer (iOS 26)
+
+- Agrupa en un `GlassEffectContainer` las vistas con `.glassEffect()` que deban fundirse o transformarse entre sí; SwiftUI las dibuja juntas. No lo uses para controles del sistema (toolbars, barras), que ya gestionan su cristal.
+- El `spacing` del contenedor no es el del stack: decide a qué distancia empiezan a atraerse los bordes del cristal. Ajústalo con el tamaño real de los controles, sin tocar el `spacing` del `HStack`.
+- Aplica `.glassEffect()` **después** de los modificadores de tamaño, relleno y aspecto: el cristal toma la geometría final.
+- Para que varios controles compartan una sola forma también en reposo, usa `.glassEffectUnion(id:namespace:)` con el mismo id y `@Namespace`. Cada control sigue siendo un botón independiente: mantén su etiqueta y `.accessibilityAddTraits(.isSelected)` en el elegido.
+
+```swift
+@available(iOS 26.0, *)
+struct MapModePicker: View {
+    @Binding var mode: MapMode
+    @Namespace private var glass
+    var body: some View {
+        GlassEffectContainer(spacing: 16) {
+            HStack(spacing: 8) {
+                ForEach(MapMode.allCases) { option in
+                    Button { mode = option } label: {
+                        Image(systemName: option.symbol).frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(option.title)
+                    .accessibilityAddTraits(mode == option ? .isSelected : [])
+                    .glassEffect()
+                    .glassEffectUnion(id: "mapMode", namespace: glass)
+                }
+            }
+        }
+    }
+}
+```
+
+- Para animar la aparición de una forma junto a otra, da a cada efecto un id distinto con `.glassEffectID(_:in:)` en el mismo `@Namespace` e inserta la vista dentro de `withAnimation`. La transición por defecto, `.matchedGeometry`, hace que el cristal salga de la forma cercana.
+- Si la forma nueva aparece lejos, usa `.glassEffectTransition(.materialize)` para que el material se anime en su sitio; `.identity` la suprime.
+- Unión e id son cosas distintas: `glassEffectUnion` dibuja una sola forma; `glassEffectID` identifica formas separadas para coordinar su animación.
 
 ## swipeActions fuera de List (iOS 27)
 
