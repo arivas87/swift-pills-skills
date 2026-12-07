@@ -10,7 +10,8 @@ metadata:
     - https://www.swiftpills.dev/posts/timing-animaciones-swiftui/
     - https://www.swiftpills.dev/posts/animaciones-por-fases-en-swiftui/
     - https://www.swiftpills.dev/posts/respuesta-haptica-swiftui-sensoryfeedback/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/como-anima-swiftui/
+  actualizada: 2026-12-07
 ---
 
 # Animaciones en SwiftUI
@@ -38,7 +39,28 @@ metadata:
 
 - Desde iOS 17, la animación por defecto es un spring.
 - Modificadores: `.delay()`, `.speed()`, `.repeatCount(_:autoreverses:)` y `.repeatForever(autoreverses:)`. Para un escalonado, usa `.smooth.delay(Double(index) * 0.08)`.
-- `CustomAnimation` (iOS 17) define la interpolación a mano y devuelve `nil` al terminar.
+- `CustomAnimation` (iOS 17) define la interpolación a mano en `animate(value:time:context:)` y devuelve `nil` al terminar. Ese método es `nonisolated` y puede ejecutarse fuera del hilo principal: calcula solo a partir de sus argumentos y guarda el estado entre llamadas en `AnimationContext`, nunca en propiedades del modelo ni en estado global.
+
+## Cómo interpola SwiftUI
+
+- `withAnimation` pone la animación en la transacción. El estado salta al valor final de inmediato; lo que se interpola son los atributos animables que dependen de él.
+- Con modificadores integrados (`scaleEffect`, `offset`, `opacity`, `rotationEffect`), SwiftUI calcula los valores intermedios **sin volver a evaluar `body`**. Es la opción más barata: prefiérela cuando el efecto se pueda expresar así.
+- Para animar un valor propio (un contador, un porcentaje, una forma), conforma a `Animatable` y expón `animatableData`. SwiftUI reevalúa el `body` de esa vista **en cada fotograma**, así que mantenla pequeña y redondea solo al presentar.
+
+```swift
+struct DownloadProgressLabel: View, Animatable {
+    var fraction: Double
+    var animatableData: Double { get { fraction } set { fraction = newValue } }
+    var body: some View {
+        Text(fraction, format: .percent.precision(.fractionLength(0)))
+            .monospacedDigit()
+    }
+}
+```
+
+- Desde iOS 26 la macro `@Animatable` genera `animatableData` a partir de las propiedades animables; elimina la propiedad calculada manual si el target lo permite.
+- No dependas de que una animación siga avanzando con el hilo principal bloqueado. En iOS e iPadOS 27 SwiftUI interpola en un hilo propio y el movimiento continúa; en macOS 27 actualiza las capas desde el hilo principal y se detiene. Es un detalle de implementación, no un contrato: no bloquees el hilo principal en ninguna plataforma.
+- Ante tirones, mide en la plataforma donde ocurren: el instrumento SwiftUI cruza los fotogramas tardíos con las actualizaciones de `body` y el perfil del hilo principal. Comprueba que cada valor intermedio solo recalcula la vista pequeña y no arrastra el resto de la jerarquía.
 
 ## PhaseAnimator (iOS 17)
 

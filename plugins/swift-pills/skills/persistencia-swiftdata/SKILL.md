@@ -10,7 +10,8 @@ metadata:
     - https://www.swiftpills.dev/posts/cloudkit-que-es-y-como-funciona-el-backend-de-apple/
     - https://www.swiftpills.dev/posts/swiftdata-rollback-tras-fallar-save/
     - https://www.swiftpills.dev/posts/guardar-archivos-extension-ios-documents-bookmarks/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/resultsobserver-en-swiftdata-query-fuera-de-swiftui/
+  actualizada: 2026-12-07
 ---
 
 # Persistencia con SwiftData y CloudKit
@@ -37,6 +38,41 @@ struct UserList: View {
 ```
 
 Cuando cambian los parámetros, SwiftUI recrea la subvista y con ella la consulta.
+
+## Consultas fuera de las vistas: ResultsObserver (iOS 27)
+
+`@Query` solo funciona dentro de una vista. Cuando el consumidor es un controlador, un objeto de estado, un juego o una extensión, usa `ResultsObserver<Element, SectionTitle>` en lugar de `fetch` manual más notificaciones.
+
+- Se crea con un `FetchDescriptor` o con `filterBy:` y `sortBy:`, sobre un `modelContext:` o un `ModelContainer`, y admite aislamiento a un actor. Créalo en el actor que consume los resultados, normalmente `@MainActor`.
+- Usa `Never` como `SectionTitle` si no agrupas. Con `sectionBy:` (ruta a `String` o `String?`) obtienes `sections`, `element(at:)` e `indexPath(for:)`.
+- Los resultados están en `results` (`FetchResultsCollection`). La clase es `Observable`: reacciona con `withContinuousObservation` o pásala a una vista. Recoge cambios del mismo contexto, de otros contextos del contenedor, de otros procesos y de CloudKit.
+- No hay registro ni baja manual: vive lo que viva quien lo retiene. Guarda como propiedades **el observador y el token** de observación; sin el token, la observación termina.
+- Captura `[weak self]` en el bloque: el objeto retiene observador y token, y el bloque lo referencia a él.
+
+```swift
+@Observable @MainActor
+final class OverdueBadgeModel {
+    private let observer: ResultsObserver<Invoice, Never>
+    private var token: ObservationTracking.Token?
+    private(set) var overdueCount = 0
+
+    init(context: ModelContext) throws {
+        observer = try ResultsObserver(
+            filterBy: #Predicate<Invoice> { !$0.isPaid },
+            sortBy: [SortDescriptor(\.dueDate)],
+            modelContext: context
+        )
+        overdueCount = observer.results.count
+        token = withContinuousObservation(options: [.didSet]) { [weak self] _ in
+            guard let self else { return }
+            self.overdueCount = self.observer.results.count
+        }
+    }
+}
+```
+
+- Dentro de una vista, `@Query` sigue siendo la opción natural. `ResultsObserver` sirve para centralizar estado derivado (contadores, insignias, resúmenes) y para testear sin montar vistas.
+- Exige el SDK y el despliegue de la generación 27: con versiones anteriores, protege con `#available` y mantén la alternativa con `FetchDescriptor`.
 
 ## Cuando falla save()
 

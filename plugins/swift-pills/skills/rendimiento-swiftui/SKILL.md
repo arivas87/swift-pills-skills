@@ -10,7 +10,8 @@ metadata:
     - https://www.swiftpills.dev/posts/dependencias-de-datos-en-swiftui-y-actualizaciones-de-body/
     - https://www.swiftpills.dev/posts/foreach-rendimiento-contenedores-lazy-swiftui/
     - https://www.swiftpills.dev/posts/swiftui-state-structs-coste-memoria/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/applyif-viewbuilder-identidad-condicional-swiftui/
+  actualizada: 2026-12-07
 ---
 
 # Rendimiento en SwiftUI
@@ -47,6 +48,31 @@ Consecuencias:
 ClimateBadge(title: isEco ? "Modo eficiente" : "Modo normal")
     .foregroundStyle(isEco ? .green : .primary)
 ```
+
+### Modificadores condicionales (`applyIf`, `.if`)
+
+Una extensión `@ViewBuilder func applyIf(_ condition: Bool, transform:)` con `if/else` dentro genera `_ConditionalContent`: dos vistas distintas, no una vista configurada. Si la condición cambia en tiempo de ejecución, SwiftUI retira una rama e inserta la otra, así que el `@State`, `@StateObject`, `@FocusState` y `@GestureState` de la vista afectada se reinician y la animación se convierte en una transición (fundido) en lugar de una interpolación.
+
+- **No propongas ni reutilices `applyIf` para condiciones dinámicas.** Aplica siempre el modificador y varía su valor con un ternario y valores neutros: opacidad `1`, `Color.clear`, padding `0`, escala `1` o `nil` en `frame`.
+- Si la lógica se repite, encapsúlala en un `ViewModifier` que reciba el `Bool` y decida dentro de `body(content:)`. El tipo `ModifiedContent` no cambia y los valores se animan.
+
+```swift
+struct SyncHighlight: ViewModifier {
+    let isSyncing: Bool
+    func body(content: Content) -> some View {
+        content
+            .background(isSyncing ? Color.blue.opacity(0.15) : .clear)
+            .overlay(alignment: .trailing) { ProgressView().opacity(isSyncing ? 1 : 0) }
+    }
+}
+// MAL:  .applyIf(isSyncing) { $0.background(.blue.opacity(0.15)) }
+// BIEN: .modifier(SyncHighlight(isSyncing: isSyncing))
+```
+
+- Envolver las ramas en `AnyView` no lo arregla: al cambiar el tipo envuelto, la jerarquía se recrea igual.
+- Un `if` o un `switch` es correcto cuando las ramas son conceptualmente distintas (carga frente a contenido, vacío frente a lista). Si el estado debe sobrevivir al cambio, súbelo a un padre estable o a un modelo `@Observable`. Para forzar un reinicio a propósito, usa `id(_:)`.
+- `applyIf` es aceptable si la condición no cambia durante la vida de la vista. Para condiciones de plataforma, usa `#if os(...)`, que se resuelve al compilar.
+- Síntoma típico en una revisión: un estado que «vuelve a su valor inicial» o un parpadeo al animar justo donde hay un modificador condicional.
 
 - Usa `@ViewBuilder` y genéricos (`struct Panel<Content: View>`, `@ViewBuilder let content: Content`) en lugar de `AnyView`. `AnyView` solo tiene sentido tras fronteras dinámicas de verdad.
 - `Group` comparte modificadores, pero no hace layout. Si necesitas eje o espaciado, usa un stack.
