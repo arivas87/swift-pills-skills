@@ -81,7 +81,7 @@ $skill-installer install https://github.com/arivas87/swift-pills-skills/tree/mai
 
 ## Skills disponibles
 
-21 skills generadas a partir de 175 artículos. Los artículos que alimentan cada skill aparecen en `metadata.fuentes`, en el frontmatter de su `SKILL.md`.
+21 skills generadas a partir de 178 artículos. Los artículos que alimentan cada skill aparecen en `metadata.fuentes`, en el frontmatter de su `SKILL.md`.
 
 | Skill | Qué cubre | Artículos |
 |---|---|---:|
@@ -92,8 +92,8 @@ $skill-installer install https://github.com/arivas87/swift-pills-skills/tree/mai
 | `diagnostico-apps` | Diagnóstico y observabilidad de apps Apple en producción y desarrollo. | 4 |
 | `estado-swiftui` | Flujo de datos y estado en SwiftUI con Observation. | 10 |
 | `firma-y-distribucion` | Firma, compilación, automatización y distribución de apps Apple. | 6 |
-| `foundation-models` | IA en apps Apple con el framework Foundation Models. | 7 |
-| `integraciones-sistema-ios` | Integraciones de una app con el sistema en iOS y watchOS. | 8 |
+| `foundation-models` | IA en apps Apple con el framework Foundation Models. | 8 |
+| `integraciones-sistema-ios` | Integraciones de una app con el sistema en iOS y watchOS. | 10 |
 | `iphone-duo` | Preparar apps para iPhone Duo, el iPhone plegable, con iOS 27.1. | 7 |
 | `layout-swiftui` | Layout adaptativo en SwiftUI para ventanas redimensionables. | 11 |
 | `lenguaje-swift` | Fundamentos y novedades del lenguaje Swift hasta Swift 6.4. | 20 |

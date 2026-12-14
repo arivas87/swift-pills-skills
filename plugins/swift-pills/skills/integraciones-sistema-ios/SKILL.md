@@ -1,6 +1,6 @@
 ---
 name: integraciones-sistema-ios
-description: "Integraciones con el sistema en iOS y watchOS: Universal Links y AASA, App Intents para Siri, notificaciones con respuesta de texto, Now Playing y WatchConnectivity o entrenamientos en Apple Watch. Úsala al abrir la app desde enlaces o Siri, integrar controles multimedia o notificaciones interactivas, o desarrollar para watchOS."
+description: "Integraciones con el sistema en iOS y watchOS: Universal Links y AASA, App Intents, ToolIntent y app skills para Siri, notificaciones con respuesta de texto, Now Playing, WatchConnectivity y entrenamientos en watchOS. Úsala al abrir la app desde enlaces o Siri, integrar controles multimedia o notificaciones interactivas, o desarrollar para watchOS."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/tu-app-sigue-obligando-a-los-usuarios-a-elegir-idioma-manualmente-ios-26-language-discovery-cambia-las-reglas-del-juego/
@@ -11,7 +11,9 @@ metadata:
     - https://www.swiftpills.dev/posts/desarrollar-para-watchos-no-es-ios-en-miniatura-son-mundos-diferentes/
     - https://www.swiftpills.dev/posts/busqueda-en-app-desde-siri-app-intents/
     - https://www.swiftpills.dev/posts/now-playing-ios-27-sesiones-multimedia/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/acciones-propias-siri-app-intents/
+    - https://www.swiftpills.dev/posts/app-skills-siri-ai-acciones-complejas/
+  actualizada: 2026-12-14
 ---
 
 # Integraciones con el sistema
@@ -29,7 +31,9 @@ Son un contrato entre el **binario** (el entitlement `applinks:dominio`), el **s
 - **Parser en Swift:** valida el esquema `https`, una lista de hosts permitidos y los segmentos y parámetros con `URLComponents`, y conviértelo en un enum de destinos. En `.onOpenURL`, navega solo si se reconoce el destino.
 - **Diagnostica por capas:** entitlements firmados, origen (certificado, HTTP, cabeceras, redirecciones), contenido y orden de las reglas, CDN, Universal Links Diagnostics y logs de `swcd`, la app y el contexto. Prueba desde Mail o Notas, no escribiendo la URL en Safari. iOS recuerda si el usuario eligió abrir el enlace en la web.
 
-## Búsqueda desde Siri (App Intents, iOS 27)
+## Siri y App Intents (iOS 27)
+
+### Búsqueda desde Siri
 
 ```swift
 @available(iOS 27.0, *)
@@ -48,6 +52,68 @@ struct SearchToolsIntent: ShowInAppSearchResultsIntent {
 - Ya se ejecuta en primer plano: no añadas `openAppWhenRun`. Con varias ventanas, decide qué escena recibe la búsqueda.
 - Si hay onboarding o login, conserva la consulta hasta poder mostrarla. Cancela las búsquedas remotas anteriores.
 - `IndexedEntity` e `IntentValueQuery` son integraciones complementarias. Prueba primero en Atajos y después con Siri en un dispositivo real.
+
+### Intents propios como herramientas (Siri AI Developer Preview, 27.3)
+
+`@AppIntent(.tool)` hace que el intent conforme `ToolIntent` y Siri lo puede llamar al interpretar una petición en lenguaje natural, rellenando los parámetros a partir de la frase.
+
+```swift
+@AppIntent(.tool)
+struct LogReadingIntent: AppIntent {
+    static let title: LocalizedStringResource = "Registrar lectura"
+    static let description = IntentDescription("Guarda las páginas leídas de un libro en una sesión.")
+
+    @Parameter(title: "Libro", description: "El libro que se ha leído")
+    var book: BookEntity
+    @Parameter(title: "Páginas", description: "Número de páginas leídas en la sesión")
+    var pages: Int
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let total = try await ReadingLog.shared.add(pages: pages, to: book)
+        return .result(dialog: "Anotadas \(pages) páginas. Llevas \(total).")
+    }
+}
+```
+
+- El **título y la descripción** del intent y de **cada parámetro** son lo que lee el modelo para elegir herramienta, completar argumentos y distinguirla de otras parecidas. Escríbelos concretos y sin ambigüedad; no los trates como texto cosmético.
+- Úsalo solo para acciones que se piden en **una frase** y cuyos parámetros salen de esa frase. No lo apliques a `WidgetConfigurationIntent` sin acción real, a pasos intermedios de atajos, a acciones que el usuario debe iniciar explícitamente (pagar, borrar en bloque) ni a intents que ya adoptan un esquema compatible con Siri (`sendMessage`).
+- Si el intent adopta un esquema que solo funciona en Atajos, combínalo: `@AppIntent(.tool, schema: .journal.createEntry)`.
+- **En cuanto la app declara un solo `ToolIntent`, sus App Shortcuts dejan de estar disponibles para Siri** (siguen en Spotlight y el botón de Acción). No los borres, pero asegúrate de que las herramientas cubren todo lo que resolvían.
+- **Entidades:** `@Property`, `@DeferredProperty` y `@ComputedProperty` aceptan `description:`. Controla la exposición con `static let authenticationPolicy: IntentAuthenticationPolicy` en la entidad, `authenticationPolicy: .requiresLocalDeviceAuthentication` en propiedades sensibles y `visibility: .internal` para datos que nunca deben salir de la app (tokens, ids internos). La política de una propiedad solo afecta a lo que Siri muestra: si el **resultado del intent** devuelve datos sensibles, exige la autenticación en el intent.
+- **Entidades que crea Siri:** `@AppEntity(.generable)` sobre un `TransientAppEntity` (conforma `GenerableEntity`) permite que Siri construya la entidad desde la frase sin pasar por las queries. Todas sus propiedades deben ser tipos generables y necesita `init()` vacío.
+- Para que Siri relacione peticiones con contenido: indexa las entidades en Spotlight o expón una `EnumerableEntityQuery`; asocia vistas o `NSUserActivity` a entidades para el contexto en pantalla («comparte esto»); dona los intents cuando el usuario los usa; da representación `Transferable` a las entidades que viajen a otras apps.
+
+### App skills: tareas de varios pasos
+
+Cuando una petición exige combinar varias herramientas y conocimiento del dominio, añade un **Skills Bundle** (File › New › File from Template › Resource › Skills Bundle, nombre `Skills`, en el target de la app y en *Copy Bundle Resources*).
+
+```text
+Skills.skillsbundle/
+└── Skills/
+    └── preparar-viaje/
+        └── SKILL.md
+```
+
+```markdown
+---
+name: preparar-viaje
+description: Prepara la app cuando el usuario va a pasar varios días fuera de casa.
+---
+Si no ha dicho cuántos días estará fuera, pregúntalo primero.
+Usa la herramienta de tareas pendientes para obtener las que vencen en ese periodo.
+Ofrece completarlas antes de salir o posponerlas al día de vuelta.
+No crees recordatorios durante el viaje; programa solo uno para el día de regreso.
+```
+
+- Frontmatter con **solo** `name` (1-64 caracteres, minúsculas, dígitos y guiones, sin guiones dobles ni en los extremos, igual que la carpeta) y `description` (una línea, hasta 1024 caracteres). Cuerpo libre de hasta 10 000 caracteres.
+- Siri decide si usar la skill **leyendo solo la descripción**: hazla concreta para que la elija y amplia para que cubra las formas habituales de pedirlo.
+- Un único `.skillsbundle` por target, una carpeta con un único `SKILL.md` por skill y nada más dentro (ni scripts ni referencias). Los nombres deben ser únicos entre app, extensiones y frameworks embebidos. Si el bundle falta en *Copy Bundle Resources* o no compila, Siri no recibe ninguna skill.
+- No es un guion determinista: aporta orden, preferencias entre herramientas, lo que hay que evitar, conocimiento del dominio y cómo aclarar parámetros. Nombra las herramientas por lo que hacen («la herramienta de registrar riego»), **no por su tipo Swift**, y no repitas lo que ya describen los metadatos de App Intents.
+
+### Probar
+
+- Herramientas y skills requieren iOS, iPadOS, macOS o visionOS 27.3 en un **dispositivo con Apple Intelligence** (no el Simulador) y solo se activan en builds de desarrollo o TestFlight interno; en TestFlight externo y App Store se ignoran, así que el código puede publicarse. La API es preview y puede cambiar.
+- Prueba variaciones de la misma petición, con la app en primer plano y nombrándola. Además de App Intents Testing, usa el **Siri Integration Advisor** de Xcode 27.3 y el framework **SiriEvaluations** para automatizar peticiones y detectar regresiones.
 - Si existen, usa las skills `app-intents-specialist` y `app-intents-whats-new-27`.
 
 ## Notificaciones con respuesta de texto (iOS 10+)

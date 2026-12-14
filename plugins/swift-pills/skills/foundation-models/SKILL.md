@@ -10,7 +10,8 @@ metadata:
     - https://www.swiftpills.dev/posts/foundation-models-utilities-en-swift/
     - https://www.swiftpills.dev/posts/media-intelligence-ios-27/
     - https://www.swiftpills.dev/posts/ia-hibrida-en-swift-con-foundation-models-y-gemini/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/disponibilidad-apple-foundation-models/
+  actualizada: 2026-12-14
 ---
 
 # Foundation Models
@@ -32,15 +33,57 @@ let response = try await session.respond(to: "Resume estas notas en tres puntos:
 let summary = try await session.respond(to: prompt, generating: IncidentSummary.self).content
 ```
 
-- Comprueba la disponibilidad (`model.isAvailable`): requiere un dispositivo con Apple Intelligence. Ten siempre una experiencia alternativa.
+- Comprueba la disponibilidad antes de mostrar la función (ver «Disponibilidad y variantes»). Ten siempre una experiencia alternativa.
 - **Streaming:** `for try await partial in session.streamResponse(to:generating:)` entrega **instantáneas acumulativas**: reemplaza el contenido, no lo concatenes. Los campos de `PartiallyGenerated` son opcionales y la UI no debe forzar desempaquetados.
 - `session.prewarm(promptPrefix:)` reduce la latencia cuando ya conoces el prompt.
 - Para medir, usa Instruments → instrumento Foundation Models en un dispositivo real; en el simulador los tokens salen a 0. Para herramientas lentas, cachea los resultados.
 
+## Disponibilidad y variantes
+
+Hay tres modelos de Apple (AFM), todos con texto e imagen: **AFM Core** (~3B, local, 4K u 8K tokens), **AFM Core Advanced** (~20B, local, 8K) y **AFM Cloud** (Private Cloud Compute, 32K). Los dos locales son el mismo tipo, `SystemLanguageModel`; cada dispositivo tiene **un único modelo local** elegido por el sistema según chip y memoria, y la app no puede escoger. AFM Cloud es `PrivateCloudComputeLanguageModel`.
+
+```swift
+enum AssistantState: Equatable { case ready, preparing, needsAppleIntelligence, unsupportedDevice }
+
+extension AssistantState {
+    init(model: SystemLanguageModel = .default) {
+        switch model.availability {
+        case .available: self = .ready
+        case .unavailable(.modelNotReady): self = .preparing                    // descarga tras actualizar: «disponible en breve»
+        case .unavailable(.appleIntelligenceNotEnabled): self = .needsAppleIntelligence  // solo en sistemas 26
+        case .unavailable(.deviceNotEligible): self = .unsupportedDevice
+        @unknown default: self = .unsupportedDevice                             // obligatorio: habrá motivos nuevos
+        }
+    }
+}
+```
+
+- Calcula la disponibilidad **en un estado común de la funcionalidad**, no con comprobaciones repartidas por las vistas. `isAvailable` para un sí/no, `availability` para saber el motivo y responder de forma distinta a cada uno.
+- Empieza siempre por `SystemLanguageModel.default`: los casos de uso especializados (`contentTagging`) no estarán disponibles si el general no lo está.
+- Desde iOS/iPadOS/macOS/visionOS 27, Apple Intelligence está siempre activado: `appleIntelligenceNotEnabled` solo aparece en la versión 26.
+- **Private Cloud Compute:**
+  - Crear la instancia lanza la autenticación con el sistema y el servidor: crea **una sola** y compártela en toda la app.
+  - `availability` puede devolver `.available` aunque la app no tenga permiso. Sin el entitlement `com.apple.developer.private-cloud-compute`, la autenticación solo deja un aviso en el registro y la app **se cierra con un error fatal** al enviar el primer prompt. Verifícalo antes de publicar.
+  - Comprueba `quotaUsage.isLimitReached` como última condición: al agotarse la cuota diaria, el modelo no está disponible el resto del día. Pasa al modelo local o avisa de que vuelve más tarde.
+
+```swift
+@MainActor final class ModelProvider {
+    static let shared = ModelProvider()
+    let cloudModel = PrivateCloudComputeLanguageModel()
+    var canUseCloud: Bool {
+        guard case .available = cloudModel.availability else { return false }
+        return !cloudModel.quotaUsage.isLimitReached
+    }
+}
+```
+
+- **Ajusta el prompt a la variante local.** En 27+, `SystemLanguageModel.default.variant` devuelve `.core3`, `.coreAdvanced3`…; antes no existe y se deduce con `#available` (26.4 → AFM 2.1 Core; 26.0-26.3 → AFM 2 Core). Con el modelo grande pide tareas más amplias; con el pequeño, bloques más cortos. El `default` del `switch` debe dar la configuración **más conservadora** para variantes futuras. AFM Cloud es el mismo en todos los dispositivos y Apple lo actualiza para todos.
+- Si no hay ningún AFM, no elimines la función: usa otro modelo local o de servidor con el protocolo `LanguageModel` y la misma `LanguageModelSession`, decidido **a partir del estado calculado**, no en un `catch`.
+
 ## Ventana de contexto
 
 - La sesión tiene estado: cada `respond` envía todo el historial. Instrucciones, esquema `@Generable`, herramientas, resultados de herramientas y respuestas **consumen contexto**. Al superarlo se produce `exceededContextWindowSize` o `contextSizeExceeded`.
-- La ventana fue de 4096 tokens en iOS 26; en iOS 27 se muestran 8192. **No uses una constante:** consulta `model.contextSize` y `try await model.tokenCount(for:)`, y deja una reserva para la respuesta.
+- La ventana depende del dispositivo y la versión: 4096 tokens en iOS 26; AFM 3 Core tiene 4K en 27.0-27.1 y, desde 27.2, 8K con A17 Pro, A18, A19 o M2 y posteriores (M1 sigue en 4K); Core Advanced, 8K; AFM Cloud, 32K. **No uses una constante:** consulta `model.contextSize` y `try await model.tokenCount(for:)` en tiempo de ejecución, y deja una reserva para la respuesta.
 - Estrategias: abrir una sesión nueva, resumir y usar el resumen como instrucciones, ventana deslizante y validar la longitud antes de enviar. Los adaptadores pueden consumir mucho contexto.
 - El estado importante (ids, decisiones) se guarda en tipos de dominio persistentes, no en la transcripción.
 
