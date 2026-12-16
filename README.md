@@ -122,3 +122,13 @@ scripts/instalar.sh                 Instalación manual en ~/.claude/skills o ~/
 ## Licencia
 
 [MIT](LICENSE).
+
+## Plugin editorial (uso interno)
+
+`plugins/swift-pills-editorial` contiene la skill `publicar-swift-pill`, que automatiza la publicación de artículos en swiftpills.dev y su difusión en LinkedIn y X. Es un flujo propio del blog y no hace falta para usar las skills técnicas. Se instala aparte:
+
+```text
+/plugin install swift-pills-editorial@swift-pills
+```
+
+Uso: `/swift-pills-editorial:publicar-swift-pill nuevo` publica un borrador nuevo; sin argumento, propone un artículo ya publicado para difundirlo.

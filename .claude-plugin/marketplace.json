@@ -13,6 +13,13 @@
       "description": "Skills de Swift, SwiftUI, concurrencia, SwiftData y plataformas Apple basadas en los artículos de Swift Pills.",
       "category": "development",
       "tags": ["swift", "swiftui", "ios", "apple", "swiftdata", "concurrency"]
+    },
+    {
+      "name": "swift-pills-editorial",
+      "source": "./plugins/swift-pills-editorial",
+      "description": "Automatización editorial de Swift Pills: publicar borradores en swiftpills.dev y preparar su difusión en LinkedIn y X.",
+      "category": "productivity",
+      "tags": ["swift-pills", "editorial"]
     }
   ]
 }

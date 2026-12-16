@@ -1,0 +1,12 @@
+{
+  "name": "swift-pills-editorial",
+  "version": "0.1.0",
+  "description": "Automatización editorial de Swift Pills: publicar borradores en swiftpills.dev y preparar su difusión en LinkedIn y X.",
+  "author": {
+    "name": "Swift Pills",
+    "url": "https://swiftpills.dev"
+  },
+  "homepage": "https://swiftpills.dev",
+  "repository": "https://github.com/arivas87/swift-pills-skills",
+  "license": "MIT"
+}
