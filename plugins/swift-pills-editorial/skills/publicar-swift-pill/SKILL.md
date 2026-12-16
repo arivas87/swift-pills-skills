@@ -108,11 +108,12 @@ Al terminar cada ejecución, añade una fila en **Ejecuciones** (fecha y hora de
 
 ## Tags
 
-Lista vigente (comprueba también los que usan los posts de `main`): Swift, SwiftUI, UIKit, SwiftData, IA, Xcode, CI-CD, Concurrencia, Arquitectura, Rendimiento, Layout, Animaciones, Testing, Seguridad, App Store, Liquid Glass, iPhone Duo, iOS, macOS, watchOS, Android, Windows, Embedded Swift, Web.
+Lista vigente (comprueba también los que usan los posts de `main`): Swift, SwiftUI, UIKit, SwiftData, IA, Xcode, CI-CD, Concurrencia, Arquitectura, Rendimiento, Layout, Animaciones, Testing, Seguridad, App Store, Liquid Glass, iPhone Duo, iOS, macOS, watchOS, Android, Windows, Embedded Swift, Web, Servidor.
 
 - Entre 1 y 3 por artículo, en el frontmatter: `tags: ["SwiftUI", "Layout"]`.
 - **Swift** solo para el lenguaje, la librería estándar y su ecosistema (Embedded, Android, Windows, Web, paquetes oficiales). No es un tag por defecto.
 - **Xcode** para el IDE y sus herramientas, incluido el diagnóstico (Logger, MetricKit). Firma, notarización, Xcode Cloud y distribución van en **CI-CD**.
+- **Servidor** para Swift de lado servidor (Vapor, Elementary, Swift Configuration…).
 - APIs del sistema (Universal Links, notificaciones, App Intents, Now Playing…) van en **iOS**, **macOS** o **watchOS**.
 - No uses versiones (iOS 27, Swift 6.4, WWDC) ni «Memoria», «Presentaciones» o «Estado y Observation».
 - Un tag nuevo solo se sugiere en el resumen final, si ninguno encaja y al menos otro artículo publicado lo llevaría. No se publica sin aprobación.
