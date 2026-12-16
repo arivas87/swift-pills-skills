@@ -38,7 +38,7 @@ Pestañas de la hoja:
 
 ### 1. Selección
 
-1. Examina `Mi unidad/SwiftPills` de forma recursiva. Excluye archivos ocultos, metadatos, `.obsidian`, las carpetas `En revisión` y `Publicados` (sin distinguir acentos ni mayúsculas) y los Markdown cuyo nombre ya exista en `content/posts` de `main`.
+1. Examina `Mi unidad/SwiftPills` de forma recursiva. Excluye archivos ocultos, metadatos, `.obsidian`, las carpetas `En revisión`, `Publicados` y `skills` (sin distinguir acentos ni mayúsculas) y los Markdown cuyo nombre ya exista en `content/posts` de `main`.
 2. Muestra TODOS los candidatos con título, nombre de fichero, fecha y palabras aproximadas.
 3. Pregunta cuál publicar y explica que elegirlo autoriza a publicarlo hoy. No modifiques nada todavía. **Espera la respuesta.**
 
