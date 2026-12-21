@@ -81,14 +81,14 @@ $skill-installer install https://github.com/arivas87/swift-pills-skills/tree/mai
 
 ## Skills disponibles
 
-21 skills generadas a partir de 178 artículos. Los artículos que alimentan cada skill aparecen en `metadata.fuentes`, en el frontmatter de su `SKILL.md`.
+21 skills generadas a partir de 181 artículos. Los artículos que alimentan cada skill aparecen en `metadata.fuentes`, en el frontmatter de su `SKILL.md`.
 
 | Skill | Qué cubre | Artículos |
 |---|---|---:|
 | `animaciones-swiftui` | Animaciones y respuesta sensorial en SwiftUI. | 8 |
 | `ciclo-de-vida-swiftui` | Ciclo de vida de vistas, tareas y escenas en SwiftUI. | 7 |
 | `concurrencia-swift` | Swift Concurrency en Swift 6, 6.2 y 6.4. | 14 |
-| `controles-swiftui` | Controles e interacción en SwiftUI. | 13 |
+| `controles-swiftui` | Controles e interacción en SwiftUI. | 14 |
 | `diagnostico-apps` | Diagnóstico y observabilidad de apps Apple en producción y desarrollo. | 4 |
 | `estado-swiftui` | Flujo de datos y estado en SwiftUI con Observation. | 10 |
 | `firma-y-distribucion` | Firma, compilación, automatización y distribución de apps Apple. | 6 |
@@ -96,7 +96,7 @@ $skill-installer install https://github.com/arivas87/swift-pills-skills/tree/mai
 | `integraciones-sistema-ios` | Integraciones de una app con el sistema en iOS y watchOS. | 10 |
 | `iphone-duo` | Preparar apps para iPhone Duo, el iPhone plegable, con iOS 27.1. | 7 |
 | `layout-swiftui` | Layout adaptativo en SwiftUI para ventanas redimensionables. | 11 |
-| `lenguaje-swift` | Fundamentos y novedades del lenguaje Swift hasta Swift 6.4. | 20 |
+| `lenguaje-swift` | Fundamentos y novedades del lenguaje Swift hasta Swift 6.4. | 21 |
 | `memoria-swift` | Gestión de memoria en Swift con ARC. | 6 |
 | `migracion-ios-27` | Preparar una app para el SDK de iOS 27 y Xcode 27. | 4 |
 | `persistencia-swiftdata` | Persistencia con SwiftData, CloudKit y ficheros compartidos. | 8 |
@@ -104,7 +104,7 @@ $skill-installer install https://github.com/arivas87/swift-pills-skills/tree/mai
 | `previews-y-tests` | Previews de SwiftUI rápidas y reproducibles, y tests con Swift Testing. | 4 |
 | `rendimiento-swiftui` | Rendimiento de SwiftUI y cómo evitar reevaluaciones de body innecesarias. | 8 |
 | `seguridad-privacidad-ios` | Seguridad y privacidad en apps iOS. | 7 |
-| `swift-multiplataforma` | Swift fuera de las apps de Apple. | 7 |
+| `swift-multiplataforma` | Swift fuera de las apps de Apple. | 8 |
 | `texto-y-formato-swiftui` | Texto, formato y tipografía en SwiftUI y Foundation. | 8 |
 
 ## Estructura

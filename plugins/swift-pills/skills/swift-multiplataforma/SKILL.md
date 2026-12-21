@@ -1,6 +1,6 @@
 ---
 name: swift-multiplataforma
-description: "Swift fuera de las apps de Apple: Android con swift-java, Windows, Embedded Swift, WebAssembly con Elementary, Swift Configuration y swift-subprocess. Úsala para compartir lógica Swift con Android, Windows, servidor o web, escribir firmware o herramientas de línea de comandos, o gestionar configuración en servicios Swift."
+description: "Swift fuera de las apps de Apple: Android con swift-java, Windows, Embedded Swift, WebAssembly con Elementary, Server-Sent Events con Vapor y swift-subprocess. Úsala para compartir lógica Swift con Android, Windows, servidor o web, escribir firmware o herramientas de línea de comandos, o gestionar configuración en servicios Swift."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/swift-subprocess-el-futuro-del-scripting-en-swift-o-solo-una-ilusion/
@@ -10,7 +10,8 @@ metadata:
     - https://www.swiftpills.dev/posts/elementary-y-elementaryui-swift-del-servidor-al-navegador/
     - https://www.swiftpills.dev/posts/embedded-swift-mejoras-swift-6-4/
     - https://www.swiftpills.dev/posts/swift-cierra-2025-como-un-lenguaje-verdaderamente-universal-del-servidor-al-microcontrolador/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/server-sent-events-con-vapor/
+  actualizada: 2026-12-21
 ---
 
 # Swift multiplataforma
@@ -50,6 +51,34 @@ Es un subconjunto de Swift para microcontroladores, firmware y bare metal: sin r
 - Usa el target `-embedded` del SDK de Wasm para que el binario sea pequeño, con sus limitaciones (las claves de `ForEach` deben poder convertirse a texto).
 - Requisitos: Swift 6.3+, un SDK de Wasm de la misma versión, Node 22+ y la plantilla Vite (`npx degit elementary-swift/starter-vite`).
 - Todavía no hay hidratación: usa islas (página generada con Elementary y aplicaciones ElementaryUI montadas en contenedores). Es un proyecto temprano.
+
+## Servidor: Server-Sent Events con Vapor
+
+Usa SSE cuando el servidor solo tiene que **empujar** actualizaciones (progreso, lecturas, estado) y las órdenes del cliente pueden ir en peticiones HTTP normales; si necesitas canal bidireccional, usa WebSocket.
+
+- Formato: `Content-Type: text/event-stream`, texto UTF-8, `event:` para el nombre, `data:` para el contenido (varias líneas `data:` se unen con `\n`) e `id:` para reanudar. **Cada evento termina con una línea en blanco**; la red puede partir o juntar eventos, así que nunca asumas un evento por fragmento.
+- En Vapor 4, `Response.Body(managedAsyncStream:)` escribe el cuerpo por partes desde un bloque `async`: la respuesta termina cuando el bloque vuelve y se marca como error si lanza. La librería `vapor-sse` añade `req.sse`, pone las cabeceras y serializa valores `Encodable` como JSON.
+
+```swift
+import Vapor
+import SSE
+
+struct Lectura: Encodable, Sendable { let sector: String; let litros: Int }
+
+app.get("riego", "eventos") { req in
+    req.sse { stream in
+        for try await lectura in controlador.lecturas(desde: req.lastEventID) {
+            try await stream.send(event: "riego", data: lectura)
+        }
+        try await stream.send(event: "fin", data: "Ciclo completado")
+    }
+}
+```
+
+- Da a cada evento un `id:` estable. Al reconectar, `EventSource` envía `Last-Event-ID`, que Vapor expone como `req.lastEventID`; el servidor debe conservar los eventos para reanudar desde ahí. Si basta con el estado actual, envía una instantánea al abrir cada conexión.
+- En el navegador, registra los eventos por nombre (`addEventListener("riego", ...)`) y llama a `close()` al recibir el evento final: si el servidor cierra y el cliente no, `EventSource` reconecta y el flujo empieza de nuevo.
+- En iOS no hay `EventSource`: lee con `URLSession.bytes(for:)` (`for try await line in bytes.lines`), acumula líneas hasta la línea en blanco e implementa tú la reconexión con `Last-Event-ID`.
+- Prueba con `curl -N` (sin búfer). Si en local llega evento a evento y en producción todo junto, el proxy está acumulando: desactiva `proxy_buffering` en Nginx para esa ruta. Envía comentarios SSE periódicos (`: ping`) para mantener viva la conexión en periodos sin datos.
 
 ## Swift Configuration 1.0
 

@@ -1,6 +1,6 @@
 ---
 name: lenguaje-swift
-description: "Fundamentos y novedades del lenguaje Swift hasta 6.4: struct o class, enums, some y any, throws tipados, errores de Codable legibles, key paths, colecciones y cadenas Unicode. Úsala al diseñar tipos y APIs, revisar código Swift, adoptar Swift 6.3 o 6.4, depurar errores de decodificación JSON o entender errores de compilación."
+description: "Fundamentos y novedades del lenguaje Swift hasta 6.4: struct o class, enums, some y any, throws tipados, errores de Codable legibles, #fileID frente a #filePath, colecciones y cadenas Unicode. Úsala al diseñar tipos y APIs, revisar código Swift, adoptar Swift 6.3 o 6.4, depurar errores de decodificación JSON o entender errores de compilación."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/entiendes-realmente-como-funcionan-los-bucles-for-in-en-swift-la-maquinaria-que-hay-detras-es-fascinante/
@@ -23,7 +23,8 @@ metadata:
     - https://www.swiftpills.dev/posts/swift-6-4-novedades-articulo-wwdc26/
     - https://www.swiftpills.dev/posts/swift-6-4-novedades/
     - https://www.swiftpills.dev/posts/anyappleos-swift-6-4/
-  actualizada: 2026-11-25
+    - https://www.swiftpills.dev/posts/file-fileid-o-filepath-en-swift-que-rutas-estas-metiendo-en-tu-binario/
+  actualizada: 2026-12-21
 ---
 
 # Lenguaje Swift
@@ -102,6 +103,24 @@ Usa `struct` por defecto y `class` solo cuando necesites **identidad compartida*
 - Usa `replacing(_:with:)` en lugar de `replacingOccurrences(of:with:)`, que puede romper banderas. Usa `compactMap` para descartar `nil`.
 - Interpolación con valor por defecto para opcionales: `"Hola \(nombre, default: "Invitado")"`, nativo desde Swift 6.2 o con una extensión de `String.StringInterpolation`.
 
+## #file, #fileID y #filePath
+
+- `#filePath` es la ruta absoluta del fuente (`/Users/…/Sources/Carrito.swift`); `#fileID` es `Modulo/Archivo.swift`. `#file` depende del modo: en Swift 6 equivale a `#fileID`; en Swift 5 es la ruta absoluta salvo que actives la upcoming feature `ConciseMagicFile` (SE-0274, Swift 5.8+).
+- Una ruta absoluta incrustada rompe la reproducibilidad, invalida cachés de compilación compartidas entre máquinas y CI, filtra el nombre de usuario y ocupa más.
+- En loggers, errores y aserciones propios, usa `#fileID` como valor por defecto del parámetro: se evalúa en el sitio de la llamada.
+
+```swift
+func exigir(_ condicion: Bool, _ motivo: @autoclosure () -> String,
+            archivo: StaticString = #fileID, linea: UInt = #line) throws {
+    guard condicion else { throw ErrorDeValidacion(motivo: motivo(), origen: "\(archivo):\(linea)") }
+}
+```
+
+- Reserva `#filePath` para lo que necesita el fichero real en disco (recursos de desarrollo, abrir en el editor) y acótalo con `#if DEBUG`.
+- En modo Swift 5: `.enableUpcomingFeature("ConciseMagicFile")` en `swiftSettings` o `-enable-upcoming-feature ConciseMagicFile` en Other Swift Flags.
+- Comprueba el binario con `strings MiApp.app/MiApp | grep "/Users/"`; las dependencias también pueden incrustar rutas.
+- Cambiar la macro no acelera la compilación local incremental. Para reutilizar cachés, remapea también la información de depuración con `-debug-prefix-map`.
+
 ## Medir tiempo
 
 - No uses `Date` para medir duraciones, porque el reloj del sistema se puede ajustar. Usa `ContinuousClock().measure { }`, también con `await`, que devuelve un `Duration`.
@@ -123,4 +142,4 @@ Usa `struct` por defecto y `class` solo cuando necesites **identidad compartida*
 - `@inline(always)` y `@specialized` solo tras medir.
 - Swift Testing y XCTest interoperan: `#expect` funciona en `XCTestCase` y `Test.cancel()` cancela una prueba.
 
-Ver también `memoria-swift` y `concurrencia-swift`.
+Ver también `memoria-swift`, `concurrencia-swift` y `diagnostico-apps` (registro con Logger).

@@ -1,6 +1,6 @@
 ---
 name: controles-swiftui
-description: "Controles e interacción en SwiftUI: @FocusState, Toggle y botones personalizados (Liquid Glass), Gauge, swipeActions, reordenación, drag & drop con Transferable, WebView y AsyncImage con caché. Úsala al construir formularios, controles propios, colecciones con gestos, contenido web o imágenes remotas."
+description: "Controles e interacción en SwiftUI: @FocusState, Toggle y botones personalizados (Liquid Glass), swipeActions, contextMenu, drag & drop con Transferable, WebView y AsyncImage con caché. Úsala al construir formularios, controles propios, menús contextuales, colecciones con gestos, contenido web o imágenes remotas."
 metadata:
   fuentes:
     - https://www.swiftpills.dev/posts/gauge-progressview-o-slider-en-swiftui-cual-usar-en-cada-caso/
@@ -16,7 +16,8 @@ metadata:
     - https://www.swiftpills.dev/posts/togglestyle-personalizados-swiftui-sf-symbols/
     - https://www.swiftpills.dev/posts/controlando-foco-swiftui-focusstate/
     - https://www.swiftpills.dev/posts/glass-effect-container-liquid-glass-swiftui/
-  actualizada: 2026-12-07
+    - https://www.swiftpills.dev/posts/menus-contextuales-en-swiftui-mucho-mas-que-una-pulsacion-larga/
+  actualizada: 2026-12-21
 ---
 
 # Controles e interacción en SwiftUI
@@ -124,6 +125,37 @@ ScrollView {
 - Las acciones destructivas llevan `role: .destructive` y `allowsFullSwipe: false` o confirmación.
 - Ofrece siempre una alternativa visible o un menú contextual, sobre todo en versiones anteriores, donde el gesto no existe.
 
+## Menús contextuales
+
+El contenido de `.contextMenu` es un `@ViewBuilder` que se reconstruye **cada vez que se abre**: lee el estado actual ahí mismo, sin cachear títulos ni copias del modelo.
+
+```swift
+.contextMenu {
+    Button(receta.esFavorita ? "Quitar de favoritas" : "Marcar favorita",
+           systemImage: receta.esFavorita ? "star.slash" : "star") { alternarFavorita() }
+    Button("Publicar", systemImage: "paperplane") { publicar() }
+        .disabled(!receta.estaCompleta)          // visible pero inactiva: el usuario descubre que existe
+    Section("Compartir") {
+        ShareLink(item: receta.nombre)
+        Button("Copiar ingredientes", systemImage: "doc.on.doc") { copiar() }
+            .keyboardShortcut("c", modifiers: [.command, .shift])   // se muestra en iPad y Mac
+    }
+    Menu("Eliminar", systemImage: "trash") {     // submenú: segundo paso antes de lo destructivo
+        Button("Confirmar eliminación", role: .destructive) { borrar() }
+    }
+}
+```
+
+- Usa `Button(_:systemImage:role:action:)`: icono siempre, y `role: .destructive` en las acciones que borran. Dos `Text` en la etiqueta del botón dan título y subtítulo.
+- Agrupa con `Section("Título")` o `Divider()`; un `Section` sin título actúa como divisor.
+- Esconde las acciones destructivas en un `Menu` anidado en lugar de lanzar una alerta de confirmación desde el menú.
+- Oculta con `if` lo que no tiene sentido en ese estado; usa `.disabled` cuando quieras que la acción siga siendo descubrible.
+- Controles dentro del menú: `Toggle` (muestra la marca), `Picker` con `.pickerStyle(.menu)` (submenú) o `.inline` (opciones en el mismo nivel), `ControlGroup` con `.controlGroupStyle(.compactMenu)` para una fila de iconos (iOS 16.4) y `.pickerStyle(.palette)` para una selección rápida de colores con `.tint` en cada etiqueta (iOS 17).
+- `.menuOrder(.fixed)` conserva el orden aunque el menú se abra hacia arriba. `.menuActionDismissBehavior(.disabled)` lo deja abierto tras pulsar, para contadores o interruptores.
+- Vista previa propia (iOS 16): `.contextMenu { ... } preview: { ResumenReceta(receta).frame(width: 280) }`, con un tamaño fijo. Si solo quieres conservar las esquinas de la vista original, usa `.contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12))`.
+- **Un menú para toda la lista (iOS 16):** en lugar de un `.contextMenu` por fila, usa `.contextMenu(forSelectionType: Item.ID.self) { ids in ... } primaryAction: { ids in abrir(ids) }` sobre la `List` con `selection`. Recibes las filas seleccionadas; un conjunto vacío significa que se pulsó en blanco (ofrece «Nuevo…»). `primaryAction` responde al toque en iOS y al doble clic o Return en macOS.
+- Comprueba la versión mínima de cada API antes de usarla y aporta una alternativa con `#available`.
+
 ## Reordenación (iOS 27)
 
 ```swift
@@ -169,6 +201,6 @@ TicketCard(ticket: t).draggable(containerItemID: t.id)
 ## Documentos y macOS
 
 - Quick Look (`.quickLookPreview($url)`, con `import QuickLook`) para lo más simple. PDFKit (`PDFView` en un representable) para PDFs avanzados. `WebView` o `WKWebView` para incrustar. `UIDocumentInteractionController` para las acciones del sistema.
-- Listas de macOS: `List(items, selection: $selectionID)` con `.contextMenu(forSelectionType: Item.ID.self) { selection in ... } primaryAction: { selection in open(...) }`. El doble clic y Return van en `primaryAction`; no uses `onTapGesture(count: 2)`. `.contentShape(.rect)` hace pulsable toda la fila.
+- Listas de macOS: `List(items, selection: $selectionID)` con el menú por selección de la sección anterior. El doble clic y Return van en `primaryAction`; no uses `onTapGesture(count: 2)`. `.contentShape(.rect)` hace pulsable toda la fila.
 
 Ver también `texto-y-formato-swiftui`, `animaciones-swiftui` y `presentaciones-swiftui`.
