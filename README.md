@@ -23,7 +23,7 @@ claude plugin marketplace add arivas87/swift-pills-skills
 claude plugin install swift-pills@swift-pills
 ```
 
-Las skills aparecen con el prefijo del plugin, por ejemplo `/swift-pills:swiftdata`. Claude también las carga solo cuando la tarea encaja con su descripción.
+Las skills aparecen con el prefijo del plugin, por ejemplo `/swift-pills:persistencia-swiftdata`. Claude también las carga solo cuando la tarea encaja con su descripción.
 
 **Actualizar:**
 
@@ -49,7 +49,7 @@ Añade el marketplace desde la terminal:
 codex plugin marketplace add arivas87/swift-pills-skills
 ```
 
-Después abre `codex`, ejecuta `/plugins`, instala **Swift Pills** y empieza una sesión nueva. En Codex las skills se invocan con `$`, por ejemplo `$swiftdata`, y también se cargan solas cuando la tarea encaja.
+Después abre `codex`, ejecuta `/plugins`, instala **Swift Pills** y empieza una sesión nueva. En Codex las skills se invocan con `$`, por ejemplo `$persistencia-swiftdata`, y también se cargan solas cuando la tarea encaja.
 
 **Actualizar:**
 
